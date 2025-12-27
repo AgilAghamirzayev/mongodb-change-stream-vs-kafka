@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class TwoWayEventDeserializer implements Deserializer<PaymentEvent> {
+public class PaymentEventDeserializer implements Deserializer<PaymentEvent> {
 
     @Override
     public PaymentEvent deserialize(String topic, byte[] data) {

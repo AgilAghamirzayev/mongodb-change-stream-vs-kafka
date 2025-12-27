@@ -1,4 +1,4 @@
-package az.tech.brain.paymentservice.model;
+package az.tech.brain.paymentservice.model.enums;
 
 public enum PaymentStatus {
     CREATED,

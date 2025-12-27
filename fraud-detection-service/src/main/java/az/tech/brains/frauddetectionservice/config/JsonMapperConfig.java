@@ -2,16 +2,16 @@ package az.tech.brains.frauddetectionservice.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.kafka.support.converter.JacksonJsonMessageConverter;
-import org.springframework.kafka.support.converter.RecordMessageConverter;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.MapperFeature;
 import tools.jackson.databind.cfg.DateTimeFeature;
 import tools.jackson.databind.json.JsonMapper;
 
-public class ObjectMapperConfig {
+@Configuration
+public class JsonMapperConfig {
 
-    public static JsonMapper buildCamelCase() {
+    @Bean
+    public static JsonMapper jsonMapper() {
 
         return JsonMapper.builder()
                 .configure(MapperFeature.DEFAULT_VIEW_INCLUSION, false)

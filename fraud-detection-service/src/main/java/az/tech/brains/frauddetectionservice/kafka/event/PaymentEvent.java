@@ -1,4 +1,4 @@
-package az.tech.brains.frauddetectionservice.model;
+package az.tech.brains.frauddetectionservice.kafka.event;
 
 import java.math.BigDecimal;
 import lombok.AllArgsConstructor;

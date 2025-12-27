@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: fraud-detection-service
+
+  mongodb:
+    uri: mongodb://localhost:27017/paymentdb
+
+  kafka:
+    bootstrap-servers: localhost:29092
+    producer:
+      key-serializer:  org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer:  org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: az.tech.brains.frauddetectionservice.kafka.deserializer.PaymentEventDeserializer
+        partition.assignment.strategy: org.apache.kafka.clients.consumer.CooperativeStickyAssignor
+
+      enable-auto-commit: false
+      auto-offset-reset: earliest
+
+    listener:
+      type: single
+      concurrency: 10
+      ack-mode: MANUAL
+      observation-enabled: true
+    retry:
+      topic:
+        attempts: 2
+        backoff:
+          delay: 500
+          maxDelay: 7
+          multiplier: 10.0
+    fraud-detection-events:
+      topic:
+        name: payment.fraud.detection.events
+        suffix:
+          retry: -retry
+          dlt: -dlt
+      consumer:
+        group-id: fraud-detection-group
+
+server:
+  port: 8081

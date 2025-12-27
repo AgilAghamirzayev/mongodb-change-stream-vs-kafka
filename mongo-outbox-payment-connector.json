@@ -1,0 +1,42 @@
+{
+  "name": "mongo-outbox-payment-connector",
+  "tasks.max": "10",
+
+  "connector.class": "com.mongodb.kafka.connect.MongoSourceConnector",
+
+  "connection.uri": "mongodb://mongo:27017/paymentdb?replicaSet=rs0",
+  "database": "paymentdb",
+  "collection": "outbox_paymemnt_events",
+
+  "pipeline": "[{ \"$match\": { \"operationType\": \"insert\", \"fullDocument.aggregateType\": \"PAYMENT\" }},{\"$project\":{\"_id\":1,\"ns\":1,\"fullDocument\":{\"paymentId\":\"$fullDocument.payload.paymentId\",\"userId\":\"$fullDocument.payload.userId\",\"currency\":\"$fullDocument.payload.currency\",\"amount\":{\"$toDouble\":\"$fullDocument.payload.amount\"}}}}]",
+  "topic.namespace.map": "{\"paymentdb.outbox_paymemnt_events\":\"payment.fraud.detection.events\"}",
+  "poll.max.batch.size": "10",
+  "poll.await.time.ms": "50",
+
+  "transforms": "Extract",
+  "transforms.Extract.type": "org.apache.kafka.connect.transforms.ExtractField$Key",
+  "transforms.Extract.field": "fullDocument.userId",
+
+  "transforms.Extract.negate": "true",
+  "transforms.Extract.predicate": "IsHeartbeat",
+
+  "predicates.IsHeartbeat.type": "org.apache.kafka.connect.transforms.predicates.TopicNameMatches",
+  "predicates": "IsHeartbeat",
+  "predicates.IsHeartbeat.pattern": "__mongodb_heartbeats",
+
+  "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+  "value.converter": "org.apache.kafka.connect.storage.StringConverter",
+
+  "mongo.errors.log.enable": "true",
+  "mongo.errors.tolerance": "all",
+
+  "errors.tolerance": "all",
+  "errors.deadletterqueue.topic.name": "payment.fraud.detection.events-dlt",
+  "errors.deadletterqueue.context.headers.enable": "true",
+
+  "output.schema.key": "{\"type\":\"record\",\"name\":\"keySchema\",\"fields\":[{\"name\":\"fullDocument.userId\",\"type\":[\"string\",\"null\"]}]}",
+  "output.format.value": "json",
+  "output.format.key": "schema",
+  "publish.full.document.only": "true",
+  "full.document": "updateLookup"
+}

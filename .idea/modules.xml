@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/mongodb-change-stream-vs-kafka.iml" filepath="$PROJECT_DIR$/mongodb-change-stream-vs-kafka.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/fraud-detection-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/fraud-detection-service.main.iml" />
     </modules>
   </component>
 </project>

@@ -1,6 +1,6 @@
-package az.tech.brains.frauddetectionservice.consumer;
+package az.tech.brains.frauddetectionservice.kafka.consumer;
 
-import az.tech.brains.frauddetectionservice.model.PaymentEvent;
+import az.tech.brains.frauddetectionservice.kafka.event.PaymentEvent;
 import az.tech.brains.frauddetectionservice.service.FraudDetectionService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
